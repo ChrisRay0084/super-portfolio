@@ -25,6 +25,13 @@ export default function AnimatedProjects() {
   const headingVariants = { hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0 } }
   const cardVariants = { hidden: { opacity: 0, y: 20, scale: 0.95 }, visible: { opacity: 1, y: 0, scale: 1 } }
 
+  const playPreview = (video: HTMLVideoElement) => {
+    void video.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "AbortError") return
+      console.error("Unable to play project preview video.", error)
+    })
+  }
+
   return (
     <>
       <section
@@ -113,7 +120,7 @@ export default function AnimatedProjects() {
                         loop
                         playsInline
                         preload="metadata"
-                        onMouseEnter={(e) => e.currentTarget.play()}
+                        onMouseEnter={(e) => playPreview(e.currentTarget)}
                         onMouseLeave={(e) => {
                           e.currentTarget.pause();
                           e.currentTarget.currentTime = 0;

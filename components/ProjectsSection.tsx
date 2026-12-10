@@ -4,6 +4,7 @@ import { useState } from "react"
 import projectsData from "@/data/projects.json"
 import { motion } from "framer-motion"
 import Stars from "./Stars"
+import Modal from "@/components/Modal"
 
 interface Project {
   id: number
@@ -266,25 +267,9 @@ export default function ProjectsSection() {
         </div>
       )}
 
-      {selectedProject && (
-        <div
-          className="fixed inset-0 bg-[#FFFFFF]/20 z-[100] p-3 pt-[88px] md:p-6 md:pt-[96px]"
-          onClick={() => setSelectedProject(null)}
-          style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
-        >
-          <div
-            className="relative mx-auto w-full max-w-6xl max-h-[calc(100vh-110px)] rounded-[14px] p-[2px] bg-gradient-to-r from-cyan-400/80 via-blue-400/70 to-green-500/80 shadow-[0_0_30px_rgba(0,255,255,0.25)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="overflow-hidden rounded-[12px] border border-cyan-400/20 bg-[#11121b]/95 text-white">
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold z-20"
-              >
-                ✕
-              </button>
-
-              <div className="w-full h-full px-4 pb-4 pt-3 md:px-6 md:pb-6 md:pt-4 overflow-hidden">
+      <Modal isOpen={!!selectedProject} onClose={() => setSelectedProject(null)}>
+        {selectedProject && (
+          <div className="w-full h-full px-4 pb-4 pt-3 md:px-6 md:pb-6 md:pt-4 overflow-hidden">
               <div className="flex flex-col h-full">
                 <div className="relative flex items-center justify-center min-h-0 flex-1">
                   {selectedProjectImages.length > 1 && (
@@ -370,10 +355,8 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </div>
-            </div>
-          </div>
-        </div>
-      )}
+        )}
+      </Modal>
     </section>
   )
 }

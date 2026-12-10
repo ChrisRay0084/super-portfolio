@@ -3,8 +3,8 @@ import Navbar from "@/components/Navbar"
 
 export const metadata = {
   name: "description",
-  title: "Christopher Ray Portfolio - Fullstack Developer",
-  content: "Senior Web Developer / Junior Software Engineer / Fullstack Developer Portfolio accessibility specialist (WCAG 2.1 / WCAG 2.2 / Section 508 / ADA)",
+  title: "Christopher Ray Portfolio - Engineering the Web of the Future!",
+  content: "Cybersecurity Analyst / Senior Web Developer / Junior Software Engineer / Fullstack Developer / Accessibility specialist (WCAG 2.1 / WCAG 2.2 / Section 508 / ADA) Portfolio",
 }
 
 export default function RootLayout({

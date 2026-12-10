@@ -1,5 +1,8 @@
 "use client"
 
+import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
+
 interface ModalProps {
   isOpen: boolean
   onClose: () => void
@@ -7,9 +10,15 @@ interface ModalProps {
 }
 
 export default function Modal({ isOpen, onClose, children }: ModalProps) {
-  if (!isOpen) return null
+  const [isMounted, setIsMounted] = useState(false)
 
-  return (
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  if (!isOpen || !isMounted) return null
+
+  return createPortal(
     <div
       className="fixed inset-0 bg-[#FFFFFF]/20 z-[100] p-3 pt-[88px] md:p-6 md:pt-[96px]"
       onClick={onClose}
@@ -30,6 +39,7 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
           <div className="max-h-[calc(100vh-150px)] overflow-hidden">{children}</div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
